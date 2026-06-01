@@ -1,0 +1,69 @@
+# =============================================================================
+# Projection Mapping Configuration
+# =============================================================================
+# Coordinate Systems:
+#   - OpenCV  : X right, Y down,  Z forward (into scene)
+#   - OpenGL  : X right, Y up,    Z backward (out of screen)
+#   - World   : right-hand, aligned with chessboard origin
+#                 X = chessboard col direction
+#                 Y = chessboard row direction (upward on physical board)
+#                 Z = normal out of board surface
+# =============================================================================
+
+# ----------------------------------------------------------------------------
+# Camera intrinsics  (fill in from your calibration result)
+# ----------------------------------------------------------------------------
+camera_matrix:
+  - [1000.0,    0.0,  640.0]   # [fx,  0, cx]
+  - [   0.0, 1000.0,  360.0]   # [ 0, fy, cy]
+  - [   0.0,    0.0,    1.0]   # [ 0,  0,  1]
+
+dist_coeffs: [0.0, 0.0, 0.0, 0.0, 0.0]   # [k1, k2, p1, p2, k3]
+
+# ----------------------------------------------------------------------------
+# Projector intrinsics  (fill in from projector calibration)
+# ----------------------------------------------------------------------------
+projector_width:  1280
+projector_height:  800
+
+projector_matrix:
+  - [1200.0,    0.0,  640.0]   # [fx,  0, cx]
+  - [   0.0, 1200.0,  400.0]   # [ 0, fy, cy]
+  - [   0.0,    0.0,    1.0]
+
+# ----------------------------------------------------------------------------
+# Camera → Projector extrinsics  (fill in from stereo calibration)
+# R_cam2proj : 3×3 rotation matrix  (projects a point from camera frame
+#               into projector frame: P_proj = R @ P_cam + t)
+# t_cam2proj : 3-vector, translation in metres
+# ----------------------------------------------------------------------------
+R_cam2proj:
+  - [ 1.0,  0.0,  0.0]
+  - [ 0.0,  1.0,  0.0]
+  - [ 0.0,  0.0,  1.0]
+
+t_cam2proj: [0.05, 0.0, 0.0]   # e.g. projector is 5 cm to the right
+
+# ----------------------------------------------------------------------------
+# Chessboard parameters
+# ----------------------------------------------------------------------------
+board_size: [9, 6]        # [inner_cols, inner_rows]  (number of inner corners)
+square_size: 0.025        # physical size of one square in metres (25 mm)
+
+# ----------------------------------------------------------------------------
+# Bunny pose relative to chessboard origin  (world coords)
+# The chessboard origin is the top-left inner corner.
+# Positive Z points out of the board surface.
+# ----------------------------------------------------------------------------
+bunny_translation: [0.10, 0.05, 0.0]          # [x, y, z] in metres
+bunny_rotation_euler: [0.0, 0.0, 0.0]          # [rx, ry, rz] in degrees (XYZ extrinsic)
+
+# Path to the Stanford Bunny .obj file
+bunny_obj_path: "models/bunny.obj"
+
+# ----------------------------------------------------------------------------
+# Misc
+# ----------------------------------------------------------------------------
+camera_index: 0          # cv2.VideoCapture index
+capture_mode: "usb"      # "usb"  or  "trigger"
+frame_interval_ms: 33    # ~30 fps
